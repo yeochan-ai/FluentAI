@@ -17,6 +17,7 @@ def analyze_sentence(sentence):
         raise ValueError("Please enter a valid sentence.")
     
     result = {
+        "sentence": sentence,
         "word_count": count_words(sentence),
         "character_count": count_characters(sentence),
         "first_word": get_first_word(sentence),
