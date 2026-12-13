@@ -63,7 +63,7 @@ if st.button("Analyze Sentence", type="primary"):
             st.markdown(ai_result)
 
             result["ai_analysis"] = ai_result
-            st.seesion_state.history.append(result)
+            st.session_state.history.append(result)
 
             st.success("Analysis saved successfully!")
 
