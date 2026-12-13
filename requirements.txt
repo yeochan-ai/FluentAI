@@ -1,0 +1,3 @@
+stramlit
+google-genai
+python-dotenv
