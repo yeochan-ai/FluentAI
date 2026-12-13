@@ -1,6 +1,12 @@
 
 # 🌐 FluentAI
 
+## 🚀 Live Demo
+
+Try FluentAI online:
+
+[Launch FluentAI](https://efm3mshlus8xbdzmksti2t.streamlit.app)
+
 ### AI-Powered English Writing Assistant
 
 FluentAI is an AI-powered English learning application
