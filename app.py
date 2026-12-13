@@ -1,7 +1,7 @@
 import streamlit as st 
 from analyzer import analyze_sentence
 from ai_engine import analyze_with_ai
-from storage import save_result, load_result 
+
 
 st.set_page_config(
     page_title="FluentAI",
@@ -9,6 +9,8 @@ st.set_page_config(
     layout="centered"
 )
 
+if "history" not in st.session_state:
+    st.session_state.history = []
 
 with st.sidebar:
     st.title("🌐 FluentAI")
@@ -61,7 +63,7 @@ if st.button("Analyze Sentence", type="primary"):
             st.markdown(ai_result)
 
             result["ai_analysis"] = ai_result
-            save_result(result)
+            st.seesion_state.history.append(result)
 
             st.success("Analysis saved successfully!")
 
@@ -71,10 +73,7 @@ if st.button("Analyze Sentence", type="primary"):
 st.divider()
 
 with st.expander("Analysis History"):
-    history = load_result()
-
-    if isinstance(history, dict):
-        history = [history]
+    history = st.session_state.history
 
     if not history:
         st.info("No analysis history yet.")
